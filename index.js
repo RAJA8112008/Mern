@@ -17,6 +17,10 @@ app.get("/todos",(req,res)=>{
     res.json(todo);
 });
 
+app.get("/", (req, res) => {
+  res.send("Todo API is running inside Docker!");
+});
+
 //create todo 
 app.post("/createTodo",(req,res)=>{
    //crete todo 
@@ -30,10 +34,9 @@ app.post("/createTodo",(req,res)=>{
    console.log("new todo is-->",newTodo);
    //push into the todod 
     todo.push(newTodo);
-
     res.status(201).json("Todod created successfully");
 })
 
-app.listen(8000,()=>{
-    console.log("Server running at 8000");
+app.listen(5000,()=>{
+    console.log("Server running at 5000");
 })
